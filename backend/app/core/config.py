@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     smtp_from: str = "RoomMatch <nao-responda@roommatch.app>"
+    # Brevo (API HTTPS): use no Render free, que bloqueia as portas SMTP (25/465/587).
+    # Com BREVO_API_KEY preenchida, ela tem prioridade sobre o SMTP.
+    brevo_api_key: str = ""
     # Destino das denúncias (moderação). Vazio → usa o e-mail de smtp_from.
     moderacao_email: str = ""
 
