@@ -38,6 +38,14 @@ services:
         sync: false
       - key: SUPABASE_BUCKET
         value: imoveis
+      # E-mail: o plano free bloqueia as portas SMTP, então em produção vale a BREVO_API_KEY.
+      # SMTP_* só funcionam se o serviço for para um plano pago.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_FROM
+        value: RoomMatch <roommatchcompany@gmail.com>
+      - key: MODERACAO_EMAIL
+        value: roommatchcompany@gmail.com
       - key: SMTP_HOST
         sync: false
       - key: SMTP_USER

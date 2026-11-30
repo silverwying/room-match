@@ -1015,7 +1015,18 @@ Supabase), que não estão no repositório.
 - Rodar `alembic upgrade head` e o seed no Supabase (o Render roda as migrações; o seed é
   manual, com `--confirmar-banco-remoto`).
 - Rodar `tests/fumaca` contra a API publicada (`SMOKE_API_URL=...`).
-- Configurar SMTP para os e-mails de recuperação de senha e confirmação.
+- E-mail em produção: criar a conta na Brevo, verificar o remetente
+  `roommatchcompany@gmail.com` e colar a `BREVO_API_KEY` no painel do Render.
+
+**E-mail (recuperação de senha, confirmação e denúncias)**
+- O Render free bloqueia as portas SMTP (25/465/587) desde 26/09/2025, então o Gmail por
+  SMTP só funciona no ambiente local (ou num plano pago). Em produção o envio vai pela API
+  HTTPS da Brevo (`BREVO_API_KEY`), que tem prioridade sobre o SMTP quando preenchida.
+- Local com Gmail: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER` = conta,
+  `SMTP_PASSWORD` = senha de app de 16 letras (espaços são ignorados) e `SMTP_FROM` com o
+  mesmo endereço da conta.
+- Sem Brevo e sem SMTP, o comportamento não muda: e-mail só no log e telas escondem
+  "recuperar senha" / "reenviar confirmação".
 - Foto de perfil continua guardada no banco como data URL; levar para o Storage também.
 - Plano gratuito do Render dorme sem uso; a primeira requisição depois disso demora.
 
